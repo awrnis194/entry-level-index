@@ -1,0 +1,105 @@
+{
+ "generated": "2026-10-20T23:06:46",
+ "coverage": {
+  "first_day": "2026-10-03",
+  "last_day": "2026-10-20",
+  "sweep_days": 18,
+  "postings_captured": 13329,
+  "postings_in_population": 11579
+ },
+ "headline": {
+  "asks_2": 0.31776556776556775,
+  "asks_2_ci": [
+   0.24867724867724866,
+   0.39239482200647247
+  ],
+  "asks_3": 0.15934065934065933,
+  "asks_3_ci": [
+   0.09968186638388123,
+   0.2515576323987539
+  ],
+  "none_needed": 0.10989010989010989,
+  "employer_weighted_asks_2": 0.30796721573399505,
+  "n_roles": 1092,
+  "n_companies": 545,
+  "sensitivity": {
+   "rule": "titles where the early-career word names the work, rank or employer removed (METHOD.md, Changes)",
+   "n_roles": 1079,
+   "removed": 13,
+   "asks_2": 0.3132530120481928,
+   "asks_2_ci": [
+    0.2471315092674316,
+    0.39019963702359345
+   ],
+   "asks_3": 0.15477293790546803
+  }
+ },
+ "all_roles": {
+  "asks_2": 0.5544022469165955,
+  "asks_3": 0.38734888264745393,
+  "n_roles": 8189,
+  "n_companies": 2109
+ },
+ "distribution": {
+  "early": {
+   "none_needed": 120,
+   "not_stated": 360,
+   "1": 265,
+   "2": 173,
+   "3": 130,
+   "4": 15,
+   "5+": 29
+  },
+  "all": {
+   "none_needed": 266,
+   "not_stated": 2291,
+   "1": 1092,
+   "2": 1368,
+   "3": 1347,
+   "4": 400,
+   "5+": 1425
+  }
+ },
+ "words": [
+  {
+   "name": "Says entry level, new grad or early career",
+   "n": 69,
+   "asks_2": 0.08695652173913043,
+   "asks_2_ci": [
+    0.02531645569620253,
+    0.1694915254237288
+   ],
+   "none_needed": 0.391304347826087
+  },
+  {
+   "name": "Says junior",
+   "n": 65,
+   "asks_2": 0.2,
+   "asks_2_ci": [
+    0.0967741935483871,
+    0.3469387755102041
+   ],
+   "none_needed": 0.4
+  },
+  {
+   "name": "Level I or 1",
+   "n": 108,
+   "asks_2": 0.3148148148148148,
+   "asks_2_ci": [
+    0.21,
+    0.42857142857142855
+   ],
+   "none_needed": 0.09259259259259259
+  },
+  {
+   "name": "Says associate",
+   "n": 839,
+   "asks_2": 0.3420738974970203,
+   "asks_2_ci": [
+    0.26107226107226106,
+    0.43861892583120204
+   ],
+   "none_needed": 0.06555423122765197
+  }
+ ]
+}

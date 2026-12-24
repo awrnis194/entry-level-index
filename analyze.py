@@ -42,6 +42,39 @@ def early_title(title):
     return bool(EARLY.search(t) or LEVEL_ONE.search(t))
 
 
+# Added 2026-10-20 (METHOD.md, "Changes"): words the title rule matches where they name the work,
+# the rank or the employer rather than the job's level. The headline keeps the fixed rule; these
+# drive the sensitivity check and keep such titles out of the quoted examples.
+NOT_LEVEL = re.compile(
+    r"\b(?:university|campus)(?:\s+relations)?\s+recruit\w*"
+    r"|\bdevelopment program (?:manager|director|lead|specialist|coordinator)\b"
+    r"|\bassociate (?:partner|principal|director|vice president|general counsel)\b"
+    r"|\b(?:university|college) of\b", re.I)
+
+
+def early_title_strict(title):
+    return early_title(NOT_LEVEL.sub(" ", title or ""))
+
+
+# Exploratory (not in the fixed plan): which word made a title early-career, in this order.
+WORD_FAMILIES = (
+    ("Says entry level, new grad or early career", re.compile(
+        r"\b(entry[- ]level|new[- ]grad(uate)?s?|recent grad\w*|graduates?|early[- ]careers?|early talent|"
+        r"trainees?|apprentice\w*|rotational|analyst program|development program|summer analyst|class of 20\d\d)\b", re.I)),
+    ("Says junior", re.compile(r"\b(junior|jr\.?)\b", re.I)),
+    ("Level I or 1", LEVEL_ONE),
+    ("Says associate", re.compile(r"\bassociate\b", re.I)),
+    ("Says university or campus", re.compile(r"\b(campus|university)\b", re.I)),
+)
+
+
+def word_family(title):
+    for name, pat in WORD_FAMILIES:
+        if pat.search(title or ""):
+            return name
+    return None
+
+
 def floor_group(verdict, floor):
     if verdict in ("zero_explicit", "zero_floor"):
         return "none_needed"
@@ -105,8 +138,8 @@ def roles_from(postings):
         g = floor_group(p["verdict"], p["floor"])
         if g is None:
             continue
-        out.append({**p, "group": g, "early": early_title(p["title"]), "role_first_seen": first_seen[k],
-                    "postings": n_posts[k], "company_key": k[0]})
+        out.append({**p, "group": g, "early": early_title(p["title"]), "early_strict": early_title_strict(p["title"]),
+                    "role_first_seen": first_seen[k], "postings": n_posts[k], "company_key": k[0]})
     return out
 
 
@@ -215,14 +248,33 @@ def main(db=DB, out=OUT):
                  "n_companies": len({r["company_key"] for r in roles})}
     dist = {name: {g: sum(r["group"] == g for r in rs) for g in GROUPS} for name, rs in (("early", early), ("all", roles))}
 
+    strict = [r for r in early if r["early_strict"]]
+    headline["sensitivity"] = {
+        "rule": "titles where the early-career word names the work, rank or employer removed (METHOD.md, Changes)",
+        "n_roles": len(strict), "removed": len(early) - len(strict),
+        "asks_2": share(strict, ASKS_2), "asks_2_ci": cluster_ci(strict, lambda s: share(s, ASKS_2), rng),
+        "asks_3": share(strict, ASKS_3),
+    }
+    families = defaultdict(list)
+    for r in early:
+        families[word_family(r["title"])].append(r)
+    words = [{"name": name, "n": len(families[name]), "asks_2": share(families[name], ASKS_2),
+              "asks_2_ci": cluster_ci(families[name], lambda s: share(s, ASKS_2), rng),
+              "none_needed": share(families[name], {"none_needed"})}
+             for name, _ in WORD_FAMILIES if len(families.get(name, ())) >= 30]
+
     for r in roles:
         r["size"] = size_bucket(r["board_size"])
     weeks = defaultdict(list)
     for r in early:
         weeks[week_of(r["role_first_seen"])].append(r)
-    series = [{"week": w, "n": len(rs), "asks_2": share(rs, ASKS_2)} for w, rs in sorted(weeks.items())]
+    series = [{"week": w, "n": len(rs), "asks_2": share(rs, ASKS_2),
+               "asks_2_ci": cluster_ci(rs, lambda s: share(s, ASKS_2), rng) if len(rs) >= 30 else None}
+              for w, rs in sorted(weeks.items())]
 
-    pick = [r for r in early if r["group"] == "5+" and r["evidence"]]
+    # Examples come from the stricter title set, so a recruiter of university hires or the manager
+    # of a development program is never quoted as an early-career job (METHOD.md, Changes).
+    pick = [r for r in strict if r["group"] == "5+" and r["evidence"]]
     rng2 = random.Random(SEED)
     rng2.shuffle(pick)
     seen_companies, examples = set(), []
@@ -251,7 +303,7 @@ def main(db=DB, out=OUT):
         "generated": datetime.now().isoformat(timespec="seconds"),
         "coverage": {"first_day": days[0] if days else None, "last_day": days[-1] if days else None, "sweep_days": len(days),
                      "postings_captured": len(postings), "postings_in_population": len(pop)},
-        "headline": headline, "all_roles": all_roles, "distribution": dist,
+        "headline": headline, "all_roles": all_roles, "distribution": dist, "words": words,
         "by_function": breakdown(early, "function", rng), "by_metro": breakdown(early, "metro", rng),
         "by_size": breakdown(early, "size", rng),
         "pay": pay_model(roles), "transparency": transparency, "weekly": series, "examples": examples,
@@ -261,7 +313,7 @@ def main(db=DB, out=OUT):
     (out / "index.json").write_text(json.dumps(result, indent=1) + "\n")
     (out / "summary.json").write_text(json.dumps({
         "generated": result["generated"], "coverage": result["coverage"], "headline": headline,
-        "all_roles": all_roles}, indent=1) + "\n")
+        "all_roles": all_roles, "distribution": dist, "words": words}, indent=1) + "\n")
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["company", "title", "function", "metro", "remote", "early_career_title", "experience_floor",
@@ -271,6 +323,19 @@ def main(db=DB, out=OUT):
                     r["pay_lo"] or "", r["pay_hi"] or "", r["role_first_seen"], r["last_seen"], r["postings"], r["url"]])
     with gzip.open(out / "roles.csv.gz", "wt", encoding="utf-8") as fh:
         fh.write(buf.getvalue())
+    # The title lookup on the site: one compact row per role, no company names or links (those are
+    # in the CSV). Columns: title, floor group index (GROUPS), early flag, posted midpoint in $1k or 0.
+    lookup = [[r["title"], GROUPS.index(r["group"]), int(r["early"]),
+               round((r["pay_lo"] + r["pay_hi"]) / 2000) if r["pay_lo"] and r["pay_hi"] and r["pay_lo"] >= 15000 else 0]
+              for r in sorted(roles, key=lambda r: r["title"].lower())]
+    (out / "lookup.json").write_text(json.dumps({"groups": GROUPS, "rows": lookup}, separators=(",", ":")) + "\n")
+    # The hero grid: every early-career role, one square each, sorted the way the bars run
+    # (no floor, 1 … 5+, then the ones that don't say). Hovering a square reads its row here.
+    bar_order = ("none_needed", "1", "2", "3", "4", "5+", "not_stated")
+    grid = sorted(early, key=lambda r: (bar_order.index(r["group"]), r["title"].lower(), r["company"].lower()))
+    (out / "early.json").write_text(json.dumps(
+        {"groups": GROUPS, "rows": [[r["title"].strip(), r["company"].strip(), GROUPS.index(r["group"]), r["floor"]] for r in grid]},
+        separators=(",", ":"), ensure_ascii=False) + "\n")
     h = headline
     fmt = lambda v: "n/a" if v is None else f"{v:.1%}"
     print(f"{result['coverage']['sweep_days']} sweep days · {len(pop)} postings in population · {len(roles)} roles "

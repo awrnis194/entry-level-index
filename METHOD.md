@@ -88,4 +88,29 @@ site is rebuilt weekly. Every number on the site is read from `index.json`.
 
 ## Changes after this point
 
-None yet.
+**2026-10-20, before edition 1 was published.** The analysis had already been run once on the full
+capture (18 sweep days, 2026-10-03 to 2026-10-20) when these changes were made, so they are not
+blind. Each is reported beside the fixed version.
+
+1. **Quoted examples (chapter 6).** Reading the first draw showed that the title rule also matches
+   words that name the work, a rank or the employer rather than the job's level: "University
+   Recruiter" (hires at universities), "Leadership Development Program Manager" (runs the
+   program), "Associate Partner" (a senior rank), "… at University of Louisville" (the employer).
+   Examples are now drawn, with the same seed, only from titles that still count as early-career
+   once those phrases are removed: a university or campus recruiter; a development program
+   manager, director, lead, specialist or coordinator; an associate partner, principal, director,
+   vice president or general counsel; "university of" and "college of" (`NOT_LEVEL` in
+   `analyze.py`).
+2. **Sensitivity check.** The headline is also computed without those titles. It moves from 31.8%
+   to 31.3% (13 of 1,092 roles removed). The headline keeps the fixed definition.
+3. **Exploratory: which word.** The headline split by the word that made the title early-career,
+   taken in this order: entry level, new grad or early career; junior; level I or 1; associate;
+   university or campus. Groups under 30 roles are not shown. This was not in the plan and is
+   labelled exploratory wherever it appears.
+4. **Weekly series (chapter 5).** Shown with a company-clustered interval for weeks with at least
+   30 roles. The first week holds every role that was already open when capture began, so it is not
+   comparable with the weeks after it.
+5. **Gate accuracy (chapter 7)** waits for the rules-vs-LLM benchmark, which needs hand labels;
+   edition 1 says so instead of citing a figure.
+6. **Publishing.** Edition 1 follows 18 daily sweeps rather than 7. The weekly rebuild is not
+   scheduled yet; until it is, each edition is published by hand and dated.

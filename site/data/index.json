@@ -1,0 +1,589 @@
+{
+ "generated": "2026-10-20T23:06:46",
+ "coverage": {
+  "first_day": "2026-10-03",
+  "last_day": "2026-10-20",
+  "sweep_days": 18,
+  "postings_captured": 13329,
+  "postings_in_population": 11579
+ },
+ "headline": {
+  "asks_2": 0.31776556776556775,
+  "asks_2_ci": [
+   0.24867724867724866,
+   0.39239482200647247
+  ],
+  "asks_3": 0.15934065934065933,
+  "asks_3_ci": [
+   0.09968186638388123,
+   0.2515576323987539
+  ],
+  "none_needed": 0.10989010989010989,
+  "employer_weighted_asks_2": 0.30796721573399505,
+  "n_roles": 1092,
+  "n_companies": 545,
+  "sensitivity": {
+   "rule": "titles where the early-career word names the work, rank or employer removed (METHOD.md, Changes)",
+   "n_roles": 1079,
+   "removed": 13,
+   "asks_2": 0.3132530120481928,
+   "asks_2_ci": [
+    0.2471315092674316,
+    0.39019963702359345
+   ],
+   "asks_3": 0.15477293790546803
+  }
+ },
+ "all_roles": {
+  "asks_2": 0.5544022469165955,
+  "asks_3": 0.38734888264745393,
+  "n_roles": 8189,
+  "n_companies": 2109
+ },
+ "distribution": {
+  "early": {
+   "none_needed": 120,
+   "not_stated": 360,
+   "1": 265,
+   "2": 173,
+   "3": 130,
+   "4": 15,
+   "5+": 29
+  },
+  "all": {
+   "none_needed": 266,
+   "not_stated": 2291,
+   "1": 1092,
+   "2": 1368,
+   "3": 1347,
+   "4": 400,
+   "5+": 1425
+  }
+ },
+ "words": [
+  {
+   "name": "Says entry level, new grad or early career",
+   "n": 69,
+   "asks_2": 0.08695652173913043,
+   "asks_2_ci": [
+    0.02531645569620253,
+    0.1694915254237288
+   ],
+   "none_needed": 0.391304347826087
+  },
+  {
+   "name": "Says junior",
+   "n": 65,
+   "asks_2": 0.2,
+   "asks_2_ci": [
+    0.0967741935483871,
+    0.3469387755102041
+   ],
+   "none_needed": 0.4
+  },
+  {
+   "name": "Level I or 1",
+   "n": 108,
+   "asks_2": 0.3148148148148148,
+   "asks_2_ci": [
+    0.21,
+    0.42857142857142855
+   ],
+   "none_needed": 0.09259259259259259
+  },
+  {
+   "name": "Says associate",
+   "n": 839,
+   "asks_2": 0.3420738974970203,
+   "asks_2_ci": [
+    0.26107226107226106,
+    0.43861892583120204
+   ],
+   "none_needed": 0.06555423122765197
+  }
+ ],
+ "by_function": [
+  {
+   "name": "Sales ops, RevOps & partnerships",
+   "n": 230,
+   "asks_2": 0.39565217391304347,
+   "asks_2_ci": [
+    0.14883720930232558,
+    0.6453333333333333
+   ]
+  },
+  {
+   "name": "Operations & administration",
+   "n": 205,
+   "asks_2": 0.2097560975609756,
+   "asks_2_ci": [
+    0.14124293785310735,
+    0.28879310344827586
+   ]
+  },
+  {
+   "name": "Customer success & support",
+   "n": 176,
+   "asks_2": 0.32386363636363635,
+   "asks_2_ci": [
+    0.2471264367816092,
+    0.4067796610169492
+   ]
+  },
+  {
+   "name": "Marketing & growth",
+   "n": 105,
+   "asks_2": 0.3047619047619048,
+   "asks_2_ci": [
+    0.21100917431192662,
+    0.4090909090909091
+   ]
+  },
+  {
+   "name": "Strategy & business operations",
+   "n": 97,
+   "asks_2": 0.29896907216494845,
+   "asks_2_ci": [
+    0.20212765957446807,
+    0.40869565217391307
+   ]
+  },
+  {
+   "name": "Product, program & project",
+   "n": 65,
+   "asks_2": 0.46153846153846156,
+   "asks_2_ci": [
+    0.31666666666666665,
+    0.6
+   ]
+  },
+  {
+   "name": "Data, analytics & research",
+   "n": 63,
+   "asks_2": 0.25396825396825395,
+   "asks_2_ci": [
+    0.14754098360655737,
+    0.3770491803278688
+   ]
+  },
+  {
+   "name": "People & recruiting",
+   "n": 53,
+   "asks_2": 0.39622641509433965,
+   "asks_2_ci": [
+    0.26785714285714285,
+    0.5294117647058824
+   ]
+  },
+  {
+   "name": "Finance & accounting",
+   "n": 46,
+   "asks_2": 0.2391304347826087,
+   "asks_2_ci": [
+    0.1320754716981132,
+    0.3695652173913043
+   ]
+  },
+  {
+   "name": "Other",
+   "n": 30,
+   "asks_2": 0.36666666666666664,
+   "asks_2_ci": [
+    0.13043478260869565,
+    0.5714285714285714
+   ]
+  }
+ ],
+ "by_metro": [
+  {
+   "name": "Other US",
+   "n": 403,
+   "asks_2": 0.28287841191067,
+   "asks_2_ci": [
+    0.15982721382289417,
+    0.43529411764705883
+   ]
+  },
+  {
+   "name": "Remote",
+   "n": 194,
+   "asks_2": 0.4329896907216495,
+   "asks_2_ci": [
+    0.3489583333333333,
+    0.5147058823529411
+   ]
+  },
+  {
+   "name": "New York",
+   "n": 169,
+   "asks_2": 0.2958579881656805,
+   "asks_2_ci": [
+    0.22916666666666666,
+    0.3672316384180791
+   ]
+  },
+  {
+   "name": "San Francisco Bay Area",
+   "n": 93,
+   "asks_2": 0.3333333333333333,
+   "asks_2_ci": [
+    0.2358490566037736,
+    0.4375
+   ]
+  },
+  {
+   "name": "Boston",
+   "n": 47,
+   "asks_2": 0.19148936170212766,
+   "asks_2_ci": [
+    0.05128205128205128,
+    0.31666666666666665
+   ]
+  },
+  {
+   "name": "Los Angeles",
+   "n": 45,
+   "asks_2": 0.2222222222222222,
+   "asks_2_ci": [
+    0.10638297872340426,
+    0.34146341463414637
+   ]
+  },
+  {
+   "name": "Dallas",
+   "n": 30,
+   "asks_2": 0.3333333333333333,
+   "asks_2_ci": [
+    0.15151515151515152,
+    0.65
+   ]
+  }
+ ],
+ "by_size": [
+  {
+   "name": "25 to 99",
+   "n": 395,
+   "asks_2": 0.4,
+   "asks_2_ci": [
+    0.2693333333333333,
+    0.5507246376811594
+   ]
+  },
+  {
+   "name": "under 25",
+   "n": 307,
+   "asks_2": 0.28013029315960913,
+   "asks_2_ci": [
+    0.21875,
+    0.34662576687116564
+   ]
+  },
+  {
+   "name": "100 to 499",
+   "n": 266,
+   "asks_2": 0.3233082706766917,
+   "asks_2_ci": [
+    0.25,
+    0.4065040650406504
+   ]
+  },
+  {
+   "name": "500 or more",
+   "n": 124,
+   "asks_2": 0.13709677419354838,
+   "asks_2_ci": [
+    0.045454545454545456,
+    0.3389830508474576
+   ]
+  }
+ ],
+ "pay": {
+  "n": 5173,
+  "baseline": "none_or_not_stated",
+  "effects": [
+   {
+    "floor": "1",
+    "n": 683,
+    "pct": -0.14178836975504772,
+    "pct_ci": [
+     -0.16955659801923362,
+     -0.11309163209564854
+    ]
+   },
+   {
+    "floor": "2",
+    "n": 931,
+    "pct": 0.07864240983775139,
+    "pct_ci": [
+     0.04612775518908441,
+     0.11216765115872285
+    ]
+   },
+   {
+    "floor": "3",
+    "n": 901,
+    "pct": 0.18743431722956316,
+    "pct_ci": [
+     0.15448286510645604,
+     0.22132627547003159
+    ]
+   },
+   {
+    "floor": "4",
+    "n": 264,
+    "pct": 0.31016354669691815,
+    "pct_ci": [
+     0.2606144971684383,
+     0.3616601450713697
+    ]
+   },
+   {
+    "floor": "5+",
+    "n": 888,
+    "pct": 0.4792953256965433,
+    "pct_ci": [
+     0.4387149364594791,
+     0.5210203252722505
+    ]
+   }
+  ],
+  "medians": [
+   {
+    "floor": "none_or_not_stated",
+    "n": 1506,
+    "median_mid": 92587.5
+   },
+   {
+    "floor": "1",
+    "n": 683,
+    "median_mid": 78000.0
+   },
+   {
+    "floor": "2",
+    "n": 931,
+    "median_mid": 100000.0
+   },
+   {
+    "floor": "3",
+    "n": 901,
+    "median_mid": 110000.0
+   },
+   {
+    "floor": "4",
+    "n": 264,
+    "median_mid": 125250.0
+   },
+   {
+    "floor": "5+",
+    "n": 888,
+    "median_mid": 140000.0
+   }
+  ],
+  "controls": "function and metro fixed effects",
+  "se": "HC1"
+ },
+ "transparency": {
+  "share_with_pay": 0.6317010624007815,
+  "range_width_by_metro": [
+   {
+    "metro": "Remote",
+    "n": 1407,
+    "median_ratio": 1.25
+   },
+   {
+    "metro": "Other US",
+    "n": 1376,
+    "median_ratio": 1.253103448275862
+   },
+   {
+    "metro": "New York",
+    "n": 761,
+    "median_ratio": 1.2857142857142858
+   },
+   {
+    "metro": "San Francisco Bay Area",
+    "n": 606,
+    "median_ratio": 1.3025074647122692
+   },
+   {
+    "metro": "Los Angeles",
+    "n": 280,
+    "median_ratio": 1.3255813953488371
+   },
+   {
+    "metro": "Washington, DC",
+    "n": 190,
+    "median_ratio": 1.3887501950382275
+   },
+   {
+    "metro": "Boston",
+    "n": 161,
+    "median_ratio": 1.2626262626262625
+   },
+   {
+    "metro": "Chicago",
+    "n": 111,
+    "median_ratio": 1.262334814472849
+   },
+   {
+    "metro": "Seattle",
+    "n": 70,
+    "median_ratio": 1.303434417245159
+   },
+   {
+    "metro": "Denver",
+    "n": 62,
+    "median_ratio": 1.1945945945945946
+   },
+   {
+    "metro": "Dallas",
+    "n": 51,
+    "median_ratio": 1.3076923076923077
+   },
+   {
+    "metro": "Austin",
+    "n": 44,
+    "median_ratio": 1.2798229263746506
+   },
+   {
+    "metro": "Atlanta",
+    "n": 37,
+    "median_ratio": 1.2047619047619047
+   }
+  ]
+ },
+ "weekly": [
+  {
+   "week": "2026-09-28",
+   "n": 595,
+   "asks_2": 0.2689075630252101,
+   "asks_2_ci": [
+    0.2163265306122449,
+    0.32447817836812143
+   ]
+  },
+  {
+   "week": "2026-10-05",
+   "n": 384,
+   "asks_2": 0.3645833333333333,
+   "asks_2_ci": [
+    0.22251308900523561,
+    0.5264187866927593
+   ]
+  },
+  {
+   "week": "2026-10-12",
+   "n": 91,
+   "asks_2": 0.4065934065934066,
+   "asks_2_ci": [
+    0.2894736842105263,
+    0.5301204819277109
+   ]
+  },
+  {
+   "week": "2026-10-19",
+   "n": 22,
+   "asks_2": 0.45454545454545453,
+   "asks_2_ci": null
+  }
+ ],
+ "examples": [
+  {
+   "company": "Sotheby's",
+   "title": "Associate, Client Success, Sotheby\u2019s Financial Services",
+   "floor": 5,
+   "evidence": "\u2026orting on collateral location and status IDEAL EXPERIENCE & COMPETENCIES Bachelor's Degree 5+ years of professional experience, preferably in a client-facing role within financial services or an auction house. Professional experience with\u2026",
+   "url": "https://job-boards.greenhouse.io/sothebys/jobs/6147153004",
+   "metro": "New York"
+  },
+  {
+   "company": "Schonfeld ",
+   "title": "Talent Acquisition, Associate",
+   "floor": 5,
+   "evidence": "\u201d What you\u2019ll bring What you need: 5+ years of lateral recruiting experience in financial services with a mixture of inhouse and agency experience preferred Experience recruiting Quant/Strat roles An understanding of key terminology, prog\u2026",
+   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8256336",
+   "metro": "Other US"
+  },
+  {
+   "company": "Prompt",
+   "title": "Executive Assistant /Business Operations Associate to Co-Founder",
+   "floor": 5,
+   "evidence": "- Minimum of 5 years of professional experience, 3 of which include supporting multiple C-Suite executives",
+   "url": "https://jobs.ashbyhq.com/Prompt/84a32a75-f859-45ec-85c1-eecf0482e388",
+   "metro": "New York"
+  },
+  {
+   "company": "BTIG",
+   "title": "Business Operations & Analytics, Associate",
+   "floor": 5,
+   "evidence": "\u2026l documentation for reports, data flows, and business logic Requirements & Qualifications: 5+ years of experience in a Business Analyst or similar analytical role Advanced SQL skills for data querying and manipulation Proven ability to wo\u2026",
+   "url": "https://job-boards.greenhouse.io/btig27/jobs/8840895002",
+   "metro": "New York"
+  },
+  {
+   "company": "Payscale",
+   "title": "Account Manager I - Enterprise",
+   "floor": 5,
+   "evidence": "- 5+ years of software sales experience & a BA/BS degree strongly preferred",
+   "url": "https://jobs.ashbyhq.com/Payscale/95e3e43e-e2ec-4ed7-af56-04c929d687ea",
+   "metro": "Remote"
+  },
+  {
+   "company": "Anduril Industries",
+   "title": "Business Operations Associate, Factory Systems",
+   "floor": 5,
+   "evidence": "5+ years across operations, business operations, procurement, supply chain, IT/OT asset management, or a comparable generalist operating role, ideally in a fast-paced hardware, manufacturing, or defense environment.",
+   "url": "https://boards.greenhouse.io/andurilindustries/jobs/5227806007?gh_jid=5227806007",
+   "metro": "Los Angeles"
+  },
+  {
+   "company": "Apex Companies",
+   "title": "Water/Wastewater Associate Project Manager",
+   "floor": 5,
+   "evidence": "\u2026or related engineering discipline PE license or the ability to obtain one within 6 months 5+ years' of water or wastewater systems design experience in a professional services environment Must have a driver\u2019s license and a clean driving\u2026",
+   "url": "https://job-boards.greenhouse.io/apexcompanies/jobs/5371879008",
+   "metro": "Other US"
+  },
+  {
+   "company": "Databricks",
+   "title": "Associate I, Business Operations",
+   "floor": 5,
+   "evidence": "\u2026ntribute to critical business processes including annual planning cycles What we look for: 5\u20138 years in operations, systems administration, or business process automation \u2014 ideally in high-growth tech companies Systems fluency \u2014 understan\u2026",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8821953002",
+   "metro": "Other US"
+  },
+  {
+   "company": "Cohen & Steers",
+   "title": "Associate, Executive Assistant",
+   "floor": 10,
+   "evidence": ") Ability to confidently make informed decisions independently Minimum Requirements: 10+ years of professional experience within financial services or related industry, supporting distribution and/or marketing senior management, managing\u2026",
+   "url": "https://www.cohenandsteers.com/current-job-openings/?gh_jid=7789931003",
+   "metro": "New York"
+  },
+  {
+   "company": "OLIPOP",
+   "title": "Associate Project Manager, Innovation",
+   "floor": 5,
+   "evidence": "Qualifications 5-8 years of experience in project management, Commercialization, Innovation, Marketing operations, or a related field.",
+   "url": "https://job-boards.greenhouse.io/olipop/jobs/8013184003",
+   "metro": "Remote"
+  },
+  {
+   "company": "Olsson",
+   "title": "Associate Project Manager - Civil Site Design",
+   "floor": 8,
+   "evidence": "\u2026il Engineering Project management experience including scope, schedule, and budget control 8+ years of experience in site design and development Must be a registered Professional Engineer (PE) Experience with Civil 3d #LI-DNP Additional I\u2026",
+   "url": "https://job-boards.greenhouse.io/olsson/jobs/5447946008",
+   "metro": "Other US"
+  },
+  {
+   "company": "Conner Strong & Buckelew",
+   "title": "Associate Consultant, Employee Benefits",
+   "floor": 5,
+   "evidence": "\u2026le as on-call contact outside regular working hours Other duties as assigned Requirements Minimum of 5 years of middle market and/or large group Employee Benefits service experience gained from a leading brokerage or consulting firm stron\u2026",
+   "url": "https://job-boards.greenhouse.io/connerstrongbuckelew/jobs/4306050009",
+   "metro": "New York"
+  }
+ ],
+ "benchmark": null
+}

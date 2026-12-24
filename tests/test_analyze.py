@@ -20,6 +20,24 @@ class Definitions(unittest.TestCase):
                 continue
             self.assertFalse(analyze.early_title(t), t)
 
+    def test_strict_rule_drops_words_that_name_the_work(self):
+        for t in ("University Recruiter", "University Relations Recruiter", "Campus Recruiting Lead",
+                  "Leadership Development Program Manager", "Associate Partner, Commercial Ops",
+                  "Event Manager at University of Louisville Hillel"):
+            self.assertTrue(analyze.early_title(t), t)
+            self.assertFalse(analyze.early_title_strict(t), t)
+        # A real early-career word elsewhere in the title still counts.
+        for t in ("Technical Recruiter, Early Career", "Associate Recruiter", "University Graduate Program Analyst",
+                  "Analyst, Leadership Development Program"):
+            self.assertTrue(analyze.early_title_strict(t), t)
+
+    def test_word_families_take_the_first_match_in_order(self):
+        self.assertEqual(analyze.word_family("Associate, New Grad Operations"), "Says entry level, new grad or early career")
+        self.assertEqual(analyze.word_family("Junior Associate"), "Says junior")
+        self.assertEqual(analyze.word_family("Analyst I"), "Level I or 1")
+        self.assertEqual(analyze.word_family("Operations Associate"), "Says associate")
+        self.assertIsNone(analyze.word_family("Operations Analyst"))
+
     def test_floor_groups(self):
         self.assertEqual(analyze.floor_group("zero_explicit", None), "none_needed")
         self.assertEqual(analyze.floor_group("no_exp_mentioned", None), "not_stated")
